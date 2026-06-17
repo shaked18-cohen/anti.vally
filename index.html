@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>עיירה – משחק חברתי</title>
+  <meta name="description" content="עיירה – משחק חברתי של ניכוי חשדות. שחק ברשת או עם חברים באותו הטלפון." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ═══════════════════════════════════════════════
+       OUTER WRAPPER — reference switcher + phone
+  ═══════════════════════════════════════════════ -->
+  <div class="outer-wrapper">
+    <!-- Reference image comparison HUD -->
+    <div class="ref-hud" id="refHud">
+      <button class="ref-toggle-btn" id="refToggleBtn" onclick="toggleReference()">
+        <span class="ref-icon">👁</span>
+        <span>השוואה</span>
+      </button>
+      <div class="ref-panel" id="refPanel">
+        <div class="ref-panel-title">צילומי מסך מקוריים</div>
+        <div class="ref-images-scroll">
+          <img src="1000079318.jpg" alt="מסך בית" title="מסך בית" />
+          <img src="ad1119d1-cf91-4cde-9e33-d7e5c9a277b2.jpg" alt="כניסה" title="כניסה" />
+          <img src="a9deec8a-0345-462d-a41c-46bdca63f24e.jpg" alt="לובי" title="לובי" />
+          <img src="5fa5fd4c-a6a8-4f1b-a5c9-46161ce444e6.jpg" alt="חברים" title="חברים" />
+          <img src="98b093a7-be6a-4c66-b98b-6f696ab870d5.jpg" alt="תפקידים" title="תפקידים" />
+          <img src="5654c91c-1d4d-4259-b0c9-4edf6f2417be.jpg" alt="מצב לא מקוון" title="מצב לא מקוון" />
+          <img src="f607651a-d1b5-4f67-b47b-b606cf731a09.jpg" alt="לילה ויום" title="לילה ויום" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Phone chassis -->
+    <div class="phone-chassis">
+      <div class="phone-notch"></div>
+      <div class="phone-status-bar">
+        <span class="status-time" id="statusTime">20:08</span>
+        <div class="status-icons">
+          <span>📶</span>
+          <span>🔋</span>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════
+           SCREEN CONTAINER (all screens)
+      ═══════════════════════════════════ -->
+      <div class="screen-container" id="screenContainer">
+
+        <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+             SCREEN 1: HOME
+        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+        <div class="screen active" id="screen-home">
+          <div class="home-bg">
+            <!-- Cherry blossom SVG branches -->
+            <svg class="home-blossom home-blossom-tl" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <g opacity="0.6">
+                <line x1="10" y1="200" x2="120" y2="40" stroke="#c97db5" stroke-width="3" stroke-linecap="round"/>
+                <line x1="120" y1="40" x2="160" y2="10" stroke="#c97db5" stroke-width="2" stroke-linecap="round"/>
+                <line x1="80" y1="100" x2="130" y2="70" stroke="#c97db5" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="165" cy="8" r="6" fill="#f9a8d4" opacity="0.9"/>
+                <circle cx="155" cy="5" r="5" fill="#fbc2eb" opacity="0.8"/>
+                <circle cx="140" cy="15" r="7" fill="#f9a8d4" opacity="0.85"/>
+                <circle cx="133" cy="68" r="5" fill="#fbc2eb" opacity="0.8"/>
+                <circle cx="125" cy="74" r="4" fill="#f9a8d4" opacity="0.85"/>
+                <circle cx="100" cy="55" r="6" fill="#fbc2eb" opacity="0.7"/>
+                <circle cx="90" cy="48" r="5" fill="#f9a8d4" opacity="0.75"/>
+              </g>
+            </svg>
+            <svg class="home-blossom home-blossom-br" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <g opacity="0.5">
+                <line x1="200" y1="200" x2="80" y2="80" stroke="#c97db5" stroke-width="3" stroke-linecap="round"/>
+                <line x1="80" y1="80" x2="40" y2="40" stroke="#c97db5" stroke-width="2" stroke-linecap="round"/>
+                <line x1="140" y1="140" x2="90" y2="110" stroke="#c97db5" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="36" cy="38" r="6" fill="#f9a8d4" opacity="0.9"/>
+                <circle cx="44" cy="42" r="5" fill="#fbc2eb" opacity="0.8"/>
+                <circle cx="87" cy="107" r="5" fill="#fbc2eb" opacity="0.8"/>
+                <circle cx="95" cy="114" r="4" fill="#f9a8d4" opacity="0.85"/>
+              </g>
+            </svg>
+            <!-- Running detective silhouette -->
+            <div class="home-detective">🕵️</div>
+            <!-- Geometric decorative shapes -->
+            <div class="home-geo home-geo-1"></div>
+            <div class="home-geo home-geo-2"></div>
+            <div class="home-geo home-geo-3"></div>
+          </div>
+
+          <div class="home-content">
+            <div class="home-logo-area">
+              <div class="home-logo-icon">🎭</div>
+              <h1 class="home-title">עיירה</h1>
+              <p class="home-subtitle">משחק חברתי של ניכוי חשדות</p>
+            </div>
+
+            <div class="home-mode-cards">
+              <button class="mode-card mode-card-online" id="btnModeOnline" onclick="selectMode('online')">
+                <div class="mode-card-icon">🌐</div>
+                <div class="mode-card-text">
+                  <span class="mode-card-title">מצב רשת</span>
+                  <span class="mode-card-desc">שחקו עם חברים או זרים ברשת</span>
+                </div>
+                <div class="mode-card-arrow">←</div>
+              </button>
+              <button class="mode-card mode-card-offline" id="btnModeOffline" onclick="selectMode('offline')">
+                <div class="mode-card-icon">📱</div>
+                <div class="mode-card-text">
+                  <span class="mode-card-title">מצב ללא רשת</span>
+                  <span class="mode-card-desc">כולם משחקים באותו הטלפון</span>
+                </div>
+                <div class="mode-card-arrow">←</div>
+              </button>
+            </div>
+
+            <p class="home-tagline">✨ מהגיל 10 ומעלה · 4-12 שחקנים</p>
+          </div>
+
+          <!-- Bottom nav -->
+          <nav class="bottom-nav" id="homeBottomNav">
+            <button class="nav-btn active" onclick="goHome()"><span>🏠</span><span>בית</span></button>
+            <button class="nav-btn" onclick="goToScreen('screen-friends')"><span>👥</span><span>חברים</span></button>
+            <button class="nav-btn" onclick="goToScreen('screen-roles')"><span>🎭</span><span>תפקידים</span></button>
+            <button class="nav-btn" onclick="goToScreen('screen-leaderboard')"><span>🏆</span><span>טבלה</span></button>
+            <button class="nav-btn" onclick="goToScreen('screen-settings')"><span>⚙️</span><span>הגדרות</span></button>
+          </nav>
+        </div>
+
+        <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+             SCREEN 2: LOGIN (Online mode)
+        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+        <div class="screen" id="screen-login">
+          <div class="login-bg">
+            <div class="login-cloud login-cloud-1"></div>
+            <div class="login-cloud login-cloud-2"></div>
+            <div class="login-cloud login-cloud-3"></div>
+            <div class="login-cloud login-cloud-4"></div>
+          </div>
+          <div class="login-content">
+            <button class="back-btn" onclick="goHome()">→ חזרה</button>
+            <div class="login-logo">
+              <div class="login-logo-badge">
+                <div class="login-logo-inner">🕵️</div>
+              </div>
+              <h2 class="login-game-name">עיירה</h2>
+            </div>
+            <p class="login-desc">יש להתחבר כדי לשחק ברשת ולשמור את ההתקדמות שלכם</p>
+            <div class="login-buttons">
+              <button class="login-btn login-btn-apple" id="btnLoginApple" onclick="loginWith('apple')">
+                <span class="login-btn-icon">🍎</span>
+                <span>להמשיך עם Apple</span>
+              </button>
+              <button class="login-btn login-btn-google" id="btnLoginGoogle" onclick="loginWith('google')">
+                <span class="login-btn-icon login-btn-icon-google">G</span>
+                <span>להמשיך עם Google</span>
+              </button>
+            </div>
+            <p class="login-terms">על ידי כניסה אתם מסכימים ל<span class="login-link">תנאי השימוש</span> ול<span class="login-link">מדיניות הפרטיות</span></p>
+          </div>
+          <!-- Bottom area with plane illustration -->
+          <div class="login-plane-area">✈️</div>
+        </div>
+
+        <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+             SCREEN 3: LOBBY (Online)
+        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+        <div class="screen" id="screen-lobby">
+          <div class="lobby-bg"></div>
+          <div class="lobby-scroll">
+            <!-- User profile bubble -->
+            <div class="lobby-header">
+              <div class="lobby-profile-bubble">
+                <div class="lobby-avatar">M</div>
+                <div class="lobby-username">שקד-מוטי</div>
+              </div>
+              <div class="lobby-header-actions">
+                <button class="lobby-icon-btn" onclick="goToScreen('screen-friends')">
+                  <span>👥</span>
+                  <span class="badge" id="friendBadge">3</span>
+                </button>
+                <button class="lobby-icon-btn" onclick="goToScreen('screen-leaderboard')">🏆</button>
+              </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="lobby-tabs">
+              <button class="lobby-tab active" id="tabPublic" onclick="switchLobbyTab('public')">חדרים ציבוריים</button>
+              <button class="lobby-tab" id="tabPrivate" onclick="switchLobbyTab('private')">חדרים פרטיים</button>
+            </div>
+
+            <!-- Rooms table header -->
+            <div class="rooms-table-header">
+              <span>בעל/ת החדר</span>
+              <span>שחקנים</span>
+              <span>הרחבות</span>
+            </div>
+
+            <!-- Rooms list -->
+            <div class="rooms-list" id="roomsList">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Search by code -->
+            <div class="lobby-search-row">
+              <div class="lobby-search-box">
+                <span>🔍</span>
+                <input type="text" id="roomCodeInput" placeholder="הצטרפות למשחק ע&quot;י קוד" />
+              </div>
+              <button class="lobby-search-btn" onclick="joinByCode()">הצטרף</button>
+            </div>
+          </div>
+
+          <!-- Create game FAB -->
+          <button class="lobby-create-btn" id="btnCreateGame" onclick="createNewGame()">
+            ✨ יצירת משחק חדש
+          </button>
+
+          <!-- Bottom nav -->
+          <nav class="bottom-nav">
+            <button class="nav-btn" onclick="goHome()"><span>🏠</span><span>בית</span></button>
+            <button class="nav-btn active" onclick="goToScreen('screen-lobby')"><span>🎮</span><span>חדרים</span></button>
+            <button class="nav-btn" onclick="goToScreen('screen-friends')"><span>👥</span><span>חברים</span></button>
+            <button class="nav-btn" onclick="goToScreen('screen-roles')"><span>🎭</span><span>תפקידים</span></button>
+            <button class="nav-btn" onclick="goToScreen('screen-leaderboard')"><span>🏆</span><span>טבלה</span></button>
+          </nav>
+        </div>
+
+        <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+             SCREEN 4: FRIENDS
+        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+        <div class="screen" id="screen-friends">
+          <div class="friends-bg"></div>
+          <div class="friends-scroll">
+            <div class="screen-header">
+              <button class="back-btn" onclick="goToScreen('screen-lobby')">→ חזרה</button>
+              <h2 class="screen-title">חברים <span class="friends-count-badge" id="friendsCountBadge">9</span></h2>
+            </div>
+
+            <!-- Pending requests -->
+            <div class="friends-requests-section" id="friendRequestsSection">
+              <div class="friends-section-label">בקשות ממתינות</div>
+              <div class="friends-requests-list" id="friendRequestsList">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Active friends -->
+            <div class="friends-list-section">
+              <div class="friends-section-label">חברים</div>
+              <div class="friends-list" id="friendsList">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <nav class="bottom-nav">
+            <button class="nav-btn" onclick="goHome()"><span>🏠</span><span>בית</span></button>
+            <button class="nav-btn" onclick="goToScreen('screen-lobby')"><span>🎮</span><span>חדרים</span></button>
+            <button class="nav-btn active" onclick="goToScreen('screen-friends')"><span>👥</span><span>חברים</span></button>
+            <button class="nav-btn" onclick="goToScreen('screen-roles')"><span>🎭</span><span>תפקידים</span></button>
+            <button class="nav-btn" onclick="goToScreen('screen-leaderboard')"><span>🏆</span><span>טבלה</span></button>
+          </nav>
+        </div>
+
+        <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+             SCREEN 5: ROLES PAGE
+        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+        <div class="screen" id="screen-roles">
+          <div class="roles-bg"></div>
+          <div class="roles-scroll">
+            <div class="screen-header">
+              <button class="back-btn" onclick="goBack()">→ חזרה</button>
+              <h2 class="screen-title roles-title-banner">הכוכבים שלנו</h2>
+            </div>
+            <div class="roles-list" id="rolesList">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <nav class="bottom-nav">
+            <button class="nav-btn" onclick="goHome()"><span>🏠</span><span>בית</span></button>
+            <button class="nav-btn" onclick="goToScreen('screen-lobby')"><span>🎮</span><span>חדרים</span></button>
+            <button class="nav-btn" onclick="goToScreen('screen-friends')"><span>👥</span><span>חברים</span></button>
+            <button class="nav-btn active" onclick="goToScreen('screen-roles')"><span>🎭</span><span>תפקידים</span></button>
+            <button class="nav-btn" onclick="goToScreen('screen-leaderboard')"><span>🏆</span><span>טבלה</span></button>
+          </nav>
+        </div>
+
+        <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+             SCREEN 6: LEADERBOARD
+        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+        <div class="screen" id="screen-leaderboard">
+          <div class="roles-bg"></div>
+          <div class="leaderboard-scroll">
+            <div class="screen-header">
+              <button class="back-btn" onclick="goBack()">→ חזרה</button>
+              <h2 class="screen-title">טבלת מובילים 🏆</h2>
+            </div>
+            <div class="leaderboard-podium" id="leaderboardPodium"></div>
+            <div class="leaderboard-table-wrap">
+              <div class="leaderboard-table" id="leaderboardTable"></div>
+            </div>
+          </div>
+          <nav class="bottom-nav">
+            <button class="nav-btn" onclick="goHome()"><span>🏠</span><span>בית</span></button>
+            <button class="nav-btn" onclick="goToScreen('screen-lobby')"><span>🎮</span><span>חדרים</span></button>
+            <button class="nav-btn" onclick="goToScreen('screen-friends')"><span>👥</span><span>חברים</span></button>
+            <button class="nav-btn" onclick="goToScreen('screen-roles')"><span>🎭</span><span>תפקידים</span></button>
+            <button class="nav-btn active"><span>🏆</span><span>טבלה</span></button>
+          </nav>
+        </div>
+
+        <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+             SCREEN 7: SETTINGS
+        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+        <div class="screen" id="screen-settings">
+          <div class="roles-bg"></div>
+          <div class="settings-scroll">
+            <div class="screen-header">
+              <button class="back-btn" onclick="goBack()">→ חזרה</button>
+              <h2 class="screen-title">הגדרות ⚙️</h2>
+            </div>
+            <div class="settings-profile-card">
+              <div class="settings-avatar">M</div>
+              <div class="settings-user-info">
+                <div class="settings-username">שקד-מוטי</div>
+                <div class="settings-level">רמה 7 · 2,450 נקודות</div>
+              </div>
+              <button class="settings-edit-btn" onclick="editProfile()">✏️</button>
+            </div>
+            <div class="settings-section">
+              <div class="settings-item">
+                <span>🔔 התראות</span>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="settings-item">
+                <span>🔊 צלילים</span>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="settings-item">
+                <span>🌙 מצב לילה</span>
+                <label class="toggle-switch">
+                  <input type="checkbox" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="settings-item">
+                <span>🌍 שפה</span>
+                <span class="settings-value">עברית 🇮🇱</span>
+              </div>
+            </div>
+            <button class="settings-logout-btn" onclick="logout()">התנתקות</button>
+          </div>
+          <nav class="bottom-nav">
+            <button class="nav-btn" onclick="goHome()"><span>🏠</span><span>בית</span></button>
+            <button class="nav-btn" onclick="goToScreen('screen-lobby')"><span>🎮</span><span>חדרים</span></button>
+            <button class="nav-btn" onclick="goToScreen('screen-friends')"><span>👥</span><span>חברים</span></button>
+            <button class="nav-btn" onclick="goToScreen('screen-roles')"><span>🎭</span><span>תפקידים</span></button>
+            <button class="nav-btn active"><span>⚙️</span><span>הגדרות</span></button>
+          </nav>
+        </div>
+
+        <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+             SCREEN 8: OFFLINE SETUP
+        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+        <div class="screen" id="screen-offline-setup">
+          <div class="offline-setup-bg"></div>
+          <div class="offline-setup-scroll">
+            <div class="screen-header">
+              <button class="back-btn" onclick="goHome()">→ חזרה</button>
+              <h2 class="screen-title">מסך הגדרות משחק ללא רשת</h2>
+            </div>
+
+            <!-- Player count slider -->
+            <div class="setup-card">
+              <div class="setup-player-count-label">מספר שחקנים: <strong id="playerCountDisplay">8</strong></div>
+              <div class="setup-slider-row">
+                <button class="setup-adj-btn" onclick="adjustPlayers(-1)">−</button>
+                <input type="range" id="playerCountSlider" min="4" max="12" value="8" class="setup-slider" oninput="onSliderChange(this.value)" />
+                <button class="setup-adj-btn" onclick="adjustPlayers(1)">+</button>
+              </div>
+            </div>
+
+            <!-- Role distribution card -->
+            <div class="setup-card">
+              <div class="setup-role-row setup-role-villager">
+                <div class="setup-role-icon">👤</div>
+                <div class="setup-role-name" id="villagerLabel">5 אזרחים</div>
+              </div>
+              <div class="setup-role-row">
+                <button class="setup-adj-btn setup-btn-blue" onclick="adjustRole('special',-1)">−</button>
+                <div class="setup-role-icon">🃏</div>
+                <div class="setup-role-name" id="specialLabel">0 סמויים</div>
+                <button class="setup-adj-btn setup-btn-blue" onclick="adjustRole('special',1)">+</button>
+              </div>
+              <div class="setup-role-row">
+                <button class="setup-adj-btn setup-btn-red" onclick="adjustRole('killer',-1)">−</button>
+                <div class="setup-role-icon">🔪</div>
+                <div class="setup-role-name" id="killerLabel">1 רוצח/זאב</div>
+                <button class="setup-adj-btn setup-btn-red" onclick="adjustRole('killer',1)">+</button>
+              </div>
+              <div class="setup-role-row">
+                <button class="setup-adj-btn" onclick="adjustRole('specialRole',-1)">−</button>
+                <div class="setup-role-icon">⭐</div>
+                <div class="setup-role-name" id="specialRoleLabel">1 תפקיד מיוחד</div>
+                <button class="setup-adj-btn" onclick="adjustRole('specialRole',1)">+</button>
+              </div>
+            </div>
+
+            <!-- Special roles panel -->
+            <div class="setup-card">
+              <div class="setup-special-label">הוספת תפקידים מיוחדים:</div>
+              <div class="setup-special-grid" id="setupSpecialGrid">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <button class="setup-start-btn" onclick="startOfflineGame()">אישור – התחלה</button>
+          </div>
+        </div>
+
+        <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+             SCREEN 9: OFFLINE – PASS PHONE (card grid)
+        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+        <div class="screen" id="screen-offline-cards">
+          <div class="offline-cards-bg"></div>
+          <div class="offline-cards-content">
+            <h2 class="offline-cards-title">העבירו את הטלפון</h2>
+            <div class="offline-cards-grid" id="offlineCardsGrid">
+              <!-- Cards populated by JS -->
+            </div>
+            <div class="offline-cards-instructions" id="offlineCardsInstructions">
+              <!-- Instruction modal overlay populated by JS -->
+            </div>
+          </div>
+          <!-- Bottom strip -->
+          <div class="offline-cards-footer">
+            <button class="offline-icon-btn" onclick="goHome()">⚙️</button>
+            <span class="offline-footer-label" id="offlineFooterLabel">שחקן 1 מתוך <span id="totalPlayerCount">8</span></span>
+            <button class="offline-icon-btn">❓</button>
+          </div>
+        </div>
+
+        <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+             SCREEN 10: OFFLINE – NAME ENTRY MODAL
+        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+        <div class="screen" id="screen-offline-name">
+          <div class="offline-cards-bg"></div>
+          <div class="offline-name-modal">
+            <div class="offline-name-avatar">
+              <div class="offline-name-avatar-inner">👤</div>
+            </div>
+            <div class="offline-name-form">
+              <label class="offline-name-label" id="offlineNameLabel">שחקן/ית 1: הכנס שם</label>
+              <input type="text" id="offlineNameInput" class="offline-name-input" placeholder="הזינו שם..." maxlength="16" />
+              <button class="offline-name-confirm-btn" id="offlineNameConfirmBtn" onclick="confirmPlayerName()">קבל/י את התפקיד הסודי שלך</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+             SCREEN 11: OFFLINE – PRIVACY INTERSTITIAL
+        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+        <div class="screen" id="screen-offline-privacy">
+          <div class="offline-privacy-bg"></div>
+          <div class="offline-privacy-content">
+            <div class="privacy-phone-icon">📱 →</div>
+            <h2 class="privacy-title" id="privacyTitle">העבירו את הטלפון ל<span id="privacyPlayerName">מוטי</span></h2>
+            <p class="privacy-subtitle">וצפו בתפקיד הסודי שלך</p>
+            <button class="privacy-reveal-btn" onclick="revealRole()">
+              <span>👁</span>
+              <span>צפייה בתפקיד</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+             SCREEN 12: OFFLINE – ROLE REVEAL
+        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+        <div class="screen" id="screen-offline-reveal">
+          <div class="offline-reveal-bg"></div>
+          <div class="offline-reveal-content">
+            <div class="offline-reveal-player-name" id="revealPlayerName">מוטי</div>
+            <div class="offline-reveal-card">
+              <div class="offline-reveal-role-icon" id="revealRoleIcon">🕵️</div>
+              <div class="offline-reveal-label">התפקיד הסודי שלך הוא:</div>
+              <div class="offline-reveal-role-name" id="revealRoleName">שריף</div>
+              <div class="offline-reveal-role-emoji" id="revealRoleEmoji">🛡️</div>
+              <div class="offline-reveal-role-desc" id="revealRoleDesc">צד את הרוצח. זהירות לא לפגוע בחף מפשע!</div>
+            </div>
+            <button class="offline-reveal-confirm-btn" id="offlineRevealConfirmBtn" onclick="nextPlayerOrStartGame()">אישור</button>
+            <div class="offline-reveal-hint" id="offlineRevealHint">כסה את הכרטיס והעבר את הטלפון ל[שחקן הבא]</div>
+          </div>
+        </div>
+
+        <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+             SCREEN 13: OFFLINE – NIGHT PHASE
+        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+        <div class="screen" id="screen-night">
+          <div class="night-bg">
+            <div class="night-stars" id="nightStars"></div>
+            <div class="night-moon">🌙</div>
+          </div>
+          <div class="night-scroll">
+            <div class="night-phase-banner">
+              <div class="night-phase-icon">🌙</div>
+              <div class="night-phase-text">
+                <div class="night-phase-title">שלב הלילה</div>
+                <div class="night-phase-subtitle">התפקידים המיוחדים מתעוררים</div>
+              </div>
+            </div>
+
+            <!-- Sleeping players strip -->
+            <div class="night-players-strip" id="nightPlayersStrip">
+              <!-- Avatar chips populated by JS -->
+            </div>
+
+            <!-- Night action panel -->
+            <div class="night-action-panel" id="nightActionPanel">
+              <div class="night-action-role" id="nightActionRole">תפקיד: שריף</div>
+              <div class="night-action-desc" id="nightActionDesc">בחרו שחקן לחקור</div>
+              <div class="night-action-targets" id="nightActionTargets">
+                <!-- Target cards populated by JS -->
+              </div>
+              <button class="night-confirm-btn" id="nightConfirmBtn" onclick="confirmNightAction()">אישור</button>
+            </div>
+
+            <!-- Night narration log -->
+            <div class="night-log" id="nightLog">
+              <div class="night-log-title">📋 יומן הלילה</div>
+              <div class="night-log-entries" id="nightLogEntries"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+             SCREEN 14: DAY PHASE (Discussion & Vote)
+        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+        <div class="screen" id="screen-day">
+          <div class="day-bg">
+            <div class="day-sun">☀️</div>
+            <div class="day-cloud day-cloud-1"></div>
+            <div class="day-cloud day-cloud-2"></div>
+          </div>
+          <div class="day-scroll">
+            <div class="day-phase-banner">
+              <div class="day-phase-icon">☀️</div>
+              <div class="day-phase-text">
+                <div class="day-phase-title">שלב היום</div>
+                <div class="day-phase-subtitle" id="dayRoundLabel">סיבוב 1</div>
+              </div>
+            </div>
+
+            <!-- Victims announcement -->
+            <div class="day-victims-panel" id="dayVictimsPanel">
+              <div class="day-victims-title">🌅 בוקר הגיע...</div>
+              <div class="day-victims-list" id="dayVictimsList"></div>
+            </div>
+
+            <!-- Alive players grid -->
+            <div class="day-players-grid" id="dayPlayersGrid"></div>
+
+            <!-- Discussion chat log -->
+            <div class="day-chat" id="dayChat">
+              <div class="day-chat-title">💬 חדר ציבורי</div>
+              <div class="day-chat-messages" id="dayChatMessages"></div>
+            </div>
+
+            <!-- Voting section -->
+            <div class="day-vote-section" id="dayVoteSection" style="display:none;">
+              <div class="day-vote-title">🗳️ הצביעו למי להדיח</div>
+              <div class="day-vote-targets" id="dayVoteTargets"></div>
+              <button class="day-vote-confirm-btn" id="dayVoteConfirmBtn" onclick="castVote()" disabled>אשר הצבעה</button>
+            </div>
+
+            <div class="day-action-btn-row">
+              <button class="day-start-vote-btn" id="dayStartVoteBtn" onclick="openVoting()">הצבעה – מי יודח?</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+             SCREEN 15: GAME OVER / RESULTS
+        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+        <div class="screen" id="screen-results">
+          <div class="results-bg" id="resultsBg"></div>
+          <div class="results-scroll">
+            <div class="results-banner" id="resultsBanner">
+              האזרחים ניצחו! 🏙️
+            </div>
+            <div class="results-subtitle" id="resultsSubtitle">טבלת תוצאות</div>
+            <div class="results-players-grid" id="resultsPlayersGrid"></div>
+            <div class="results-xp-table" id="resultsXpTable"></div>
+            <div class="results-special-msg" id="resultsSpecialMsg"></div>
+            <button class="results-main-btn" onclick="goHome()">תפריט ראשי</button>
+            <button class="results-play-again-btn" onclick="playAgain()">שחק שוב</button>
+          </div>
+        </div>
+
+        <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+             SCREEN 16: ONLINE GAME CHAT
+        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+        <div class="screen" id="screen-online-chat">
+          <div class="online-chat-bg" id="onlineChatBg"></div>
+          <div class="online-chat-layout">
+            <div class="online-chat-header">
+              <button class="back-btn" onclick="goToScreen('screen-lobby')">→ חזרה</button>
+              <span class="online-chat-room-name" id="chatRoomName">חדר ציבורי</span>
+              <span class="online-chat-status" id="chatStatus">יום</span>
+            </div>
+            <div class="online-chat-players-strip" id="onlineChatPlayers"></div>
+            <div class="online-chat-messages" id="onlineChatMessages">
+              <!-- Messages populated by JS -->
+            </div>
+            <div class="online-chat-input-row">
+              <input type="text" class="online-chat-input" id="onlineChatInput" placeholder="כתוב הודעה..." />
+              <button class="online-chat-send-btn" onclick="sendChatMessage()">➤</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /screen-container -->
+
+      <!-- Phone bottom bar -->
+      <div class="phone-bottom-bar">
+        <div class="phone-home-indicator"></div>
+      </div>
+    </div><!-- /phone-chassis -->
+  </div><!-- /outer-wrapper -->
+
+  <!-- ══ GLOBAL MODALS ══ -->
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
